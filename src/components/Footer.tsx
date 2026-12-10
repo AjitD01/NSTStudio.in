@@ -16,7 +16,7 @@ const PAGE_LINKS: { label: string; route: Route; sectionId?: string }[] = [
 const SOCIAL_LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/nststudio.in/' },
   { label: 'Facebook', href: 'https://www.facebook.com/share/1HAfkeHAq5/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/nststudio/' },
 ];
 
 /** Large logo block + "Hello / Namastey" sign-off — shown on the home page above the footer. */

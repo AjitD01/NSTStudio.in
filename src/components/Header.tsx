@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { navigate, type Route } from '../state/router';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/nststudio.in/';
-const LINKEDIN_URL = 'https://www.linkedin.com';
+const LINKEDIN_URL = 'https://www.linkedin.com/company/nststudio/';
 
 const MENU_LINKS: { label: string; route: Route; sectionId?: string }[] = [
   { label: 'Home', route: 'home' },
