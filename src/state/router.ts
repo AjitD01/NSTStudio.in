@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 
-export type Route = 'home' | 'blog' | 'about';
+export type Route = 'home' | 'blog' | 'about' | 'post';
 
 const ROUTES: Record<string, Route> = {
   '': 'home',
   '#/': 'home',
   '#/blog': 'blog',
   '#/about': 'about',
+  '#/blog/transparent-storytelling': 'post',
 };
 
 const readRoute = (): Route => ROUTES[window.location.hash] ?? 'home';

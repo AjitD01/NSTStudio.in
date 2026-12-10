@@ -14,6 +14,7 @@ import { FaqSection } from './components/FaqSection';
 import { ClientsSection } from './components/ClientsSection';
 import { Footer, SignOff } from './components/Footer';
 import { BlogPage } from './components/BlogPage';
+import { BlogPostPage } from './components/BlogPostPage';
 import { AboutPage } from './components/AboutPage';
 import { useRoute } from './state/router';
 import { useRevealOnScroll } from './hooks/useInView';
@@ -44,7 +45,7 @@ export const App: React.FC = () => {
       <OpeningAnimation />
       <PageTransition />
       <Header />
-      {route === 'blog' ? <BlogPage /> : route === 'about' ? <AboutPage /> : <HomePage />}
+      {route === 'post' ? <BlogPostPage /> : route === 'blog' ? <BlogPage /> : route === 'about' ? <AboutPage /> : <HomePage />}
       <Footer />
     </div>
   );

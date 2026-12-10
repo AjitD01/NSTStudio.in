@@ -1,10 +1,6 @@
 import React from 'react';
+import { navigate } from '../state/router';
 import { LandText } from './LandText';
-
-const POSTS = [
-  { title: 'How to build a visual identity that stands out', date: 'Mar 20, 2025', image: '/proto/blog-1.jpg' },
-  { title: 'How to stay relevant in a fast-changing digital world', date: 'Mar 13, 2025', image: '/proto/blog-2.jpg' },
-];
 
 export const BlogPage: React.FC = () => (
   <main className="page page--blog">
@@ -21,15 +17,15 @@ export const BlogPage: React.FC = () => (
         </p>
       </div>
       <div className="blog__grid">
-        {POSTS.map((post, i) => (
-          <article key={post.title} className="blog-card" data-reveal style={{ transitionDelay: `${350 + i * 120}ms` }}>
-            <div className="blog-card__media">
-              <img src={post.image} alt="" decoding="async" />
-            </div>
-            <h2 className="blog-card__title">{post.title}</h2>
-            <time className="blog-card__date">{post.date}</time>
-          </article>
-        ))}
+        <article className="blog-card blog-card--feature" data-reveal style={{ transitionDelay: '350ms' }}>
+          <button className="blog-card__link" onClick={() => navigate('post')}>
+            <span className="blog-card__media">
+              <img src="/blog/transparent-storytelling.jpg" alt="" decoding="async" />
+            </span>
+            <h2 className="blog-card__title">Transparent Storytelling Builds Unforgettable Brands</h2>
+            <time className="blog-card__date" dateTime="2026-07-20">Jul 20, 2026</time>
+          </button>
+        </article>
       </div>
     </section>
   </main>
