@@ -3118,3 +3118,104 @@ a {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Services: tagline, text and process steps ---------- */
+
+.offer__detail {
+  animation: fade-up 0.6s var(--ease-out);
+}
+
+.offer__tagline {
+  font-weight: 600;
+  font-size: 3.6rem;
+  line-height: 4.4rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.offer__detail .offer__desc {
+  margin-top: 2.4rem;
+  animation: none;
+}
+
+.offer__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 0;
+  margin-top: 3.2rem;
+  list-style: none;
+  font-weight: 500;
+  font-size: 1.8rem;
+  line-height: 2.6rem;
+  color: #e8e8e8;
+}
+
+.offer__steps li:not(:last-child)::after {
+  content: '→';
+  margin: 0 1rem;
+  color: var(--red);
+}
+
+/* ---------- About page: story and founder note ---------- */
+
+.about {
+  padding-bottom: 10rem;
+}
+
+.about--story,
+.about--founder {
+  padding-top: 8rem;
+  border-top: 1px solid #ddd;
+}
+
+.about--founder {
+  padding-bottom: 16rem;
+}
+
+.about__heading {
+  font-weight: 500;
+  font-size: 5.6rem;
+  line-height: 6.6rem;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.about__letter {
+  max-width: 100rem;
+  margin-top: 6rem;
+}
+
+.about__letter p + p,
+.about__letter .connect-btn {
+  margin-top: 3rem;
+}
+
+@media (max-width: 767px) {
+  .offer__tagline {
+    font-size: 3.6rem;
+    line-height: 4.4rem;
+  }
+
+  .offer__steps {
+    font-size: 2.5rem;
+    line-height: 3.6rem;
+  }
+
+  .about {
+    padding-bottom: 7rem;
+  }
+
+  .about--story,
+  .about--founder {
+    padding-top: 6rem;
+  }
+
+  .about--founder {
+    padding-bottom: 12rem;
+  }
+
+  .about__heading {
+    font-size: 4.8rem;
+    line-height: 5.6rem;
+  }
+}

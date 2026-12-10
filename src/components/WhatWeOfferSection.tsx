@@ -3,40 +3,48 @@ import { LandText } from './LandText';
 
 interface Offer {
   title: string;
+  tagline: string;
   description: string;
+  steps: string[];
   image: string;
 }
 
 const OFFERS: Offer[] = [
   {
-    title: 'Branding & Identity',
-    description:
-      'We craft bold, memorable brand identities that tell your story and leave a lasting impression. From logos to full brand guidelines, we ensure consistency and impact across all touchpoints.',
-    image: '/proto/offer-branding.jpg',
-  },
-  {
-    title: 'Web Design &\nDevelopment',
-    description:
-      'Stunning, high-performance websites tailored to your brand. We design sleek, user-friendly interfaces and develop responsive, fast-loading sites that captivate and convert.',
-    image: '/proto/offer-web.jpg',
-  },
-  {
-    title: 'UI/UX Design',
-    description:
-      'Intuitive, human-centered interfaces that feel natural and effortless. We map every journey, prototype every interaction, and design systems that delight and convert.',
-    image: '/proto/offer-uiux.jpg',
-  },
-  {
-    title: 'Motion & Visual Design',
-    description:
-      'Kinetic typography, character animation and cinematic visuals that bring your story to life and command attention on every screen.',
+    title: 'Complete Branding',
+    tagline: 'Build the brand before you build the noise.',
+    description: 'We shape your story into a clear identity people can recognise, trust, and remember.',
+    steps: ['Strategy', 'Positioning', 'Naming', 'Logo', 'Visual Identity', 'Brand Guidelines'],
     image: '/brand/p57_0.jpg',
+  },
+  {
+    title: 'Packaging',
+    tagline: 'Let your product tell its story before it is opened.',
+    description:
+      'We turn brand stories into packaging that attracts attention, communicates value, and stays memorable.',
+    steps: ['Packaging Strategy', 'Concept', 'Packaging Design', 'Label Design', 'Product Visuals', 'Print Artwork'],
+    image: '/brand/p61_0.png',
+  },
+  {
+    title: 'Campaigns',
+    tagline: 'Turn your story into a bigger conversation.',
+    description:
+      'We transform ideas into campaigns that capture attention and give your brand something meaningful to say.',
+    steps: ['Campaign Strategy', 'Big Idea', 'Creative Direction', 'Film', 'Social', 'Digital Ads', 'Outdoor'],
+    image: '/brand/p45_0.jpg',
+  },
+  {
+    title: 'Content & Advertising',
+    tagline: 'Make the right people stop and notice.',
+    description:
+      'We create everyday communication that keeps your brand relevant, consistent, and connected to its audience.',
+    steps: ['Content Strategy', 'Social Media', 'Reels', 'Static Creatives', 'Paid Ads', 'Promotional Content'],
+    image: '/brand/p47_0.jpg',
   },
 ];
 
 export const WhatWeOfferSection: React.FC = () => {
-  // The prototype shows "Web Design & Development" as the active row.
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const offer = OFFERS[active];
 
   return (
@@ -62,7 +70,7 @@ export const WhatWeOfferSection: React.FC = () => {
                 onMouseEnter={() => setActive(i)}
                 aria-pressed={i === active}
               >
-                <span className="offer__num">{i + 1}.</span>
+                <span className="offer__num">0{i + 1}</span>
                 <span className="offer__name">{item.title}</span>
               </button>
             </li>
@@ -70,7 +78,15 @@ export const WhatWeOfferSection: React.FC = () => {
         </ol>
 
         <div className="offer__card">
-          <p key={offer.title} className="offer__desc">{offer.description}</p>
+          <div key={offer.title} className="offer__detail">
+            <h3 className="offer__tagline">{offer.tagline}</h3>
+            <p className="offer__desc">{offer.description}</p>
+            <ol className="offer__steps" aria-label={`${offer.title} process`}>
+              {offer.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
         </div>
 
         <div className="offer__media">
