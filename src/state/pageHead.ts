@@ -1,30 +1,11 @@
 import { useEffect } from 'react';
+import pages from './pages.json';
 import { PATHS, type Route } from './router';
 
 const SITE = 'https://nststudio.in';
 
-/** Search title and description of each page. Its canonical is its own address. */
-const HEAD: Record<Route, { title: string; description: string }> = {
-  home: {
-    title: 'NST STUDIO | Nikunj Storytelling Studio — Story First',
-    description:
-      'Nikunj Storytelling Studio (NST) is a storytelling-driven creative studio in Pune & Mumbai for film, animation, branding and creative education.',
-  },
-  about: {
-    title: 'About | NST Studio — Nikunj Storytelling Studio',
-    description:
-      'NST Studio uncovers the story behind a brand, gives it direction, and builds the visual and verbal world around it: work that is felt and remembered.',
-  },
-  blog: {
-    title: 'Blog | NST Studio — Storytelling and Brands',
-    description: 'Notes from NST Studio on storytelling, design and building brands people remember.',
-  },
-  post: {
-    title: 'Transparent Storytelling Builds Unforgettable Brands | NST Studio',
-    description:
-      'Good design is obvious; great design is transparent. Why the same is true of storytelling, and how transparent stories build unforgettable brands.',
-  },
-};
+/** Search title and description of each page (src/state/pages.json, also used by scripts/prerender-heads.mjs). */
+const HEAD: Record<Route, { title: string; description: string }> = pages;
 
 function setHeadTag(selector: string, make: () => HTMLElement, attr: string, value: string) {
   let el = document.head.querySelector<HTMLElement>(selector);
@@ -58,10 +39,10 @@ export function usePageHead(route: Route) {
       script.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
-        headline: 'Transparent Storytelling Builds Unforgettable Brands',
+        headline: pages.post.headline,
         description,
-        image: `${SITE}/blog/transparent-storytelling.jpg`,
-        datePublished: '2026-07-20',
+        image: `${SITE}${pages.post.image}`,
+        datePublished: pages.post.published,
         url,
         mainEntityOfPage: url,
         author: { '@type': 'Organization', name: 'NST Studio', url: `${SITE}/` },

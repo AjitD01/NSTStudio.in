@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
+import pages from './pages.json';
 
 export type Route = 'home' | 'blog' | 'about' | 'post';
 
-/** Real page addresses (not '#/about' hashes), so Google can list each page on its own. */
+/** Real page addresses (not '#/about' hashes), so Google can list each page on its own (src/state/pages.json). */
 export const PATHS: Record<Route, string> = {
-  home: '/',
-  blog: '/blog',
-  about: '/about',
-  post: '/blog/transparent-storytelling',
+  home: pages.home.path,
+  blog: pages.blog.path,
+  about: pages.about.path,
+  post: pages.post.path,
 };
 
 const BY_PATH: Record<string, Route> = Object.fromEntries(
