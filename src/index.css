@@ -1198,7 +1198,7 @@ a {
   flex: 0 0 var(--spine);
   height: 100%;
   border-radius: 0 0.8rem 0.8rem 0;
-  transition: flex-basis 0.9s var(--ease-curtain), flex-grow 0.9s var(--ease-curtain);
+  transition: flex-basis 0.9s var(--ease-curtain), flex-grow 0.9s var(--ease-curtain), translate 0.5s var(--ease-out);
 }
 
 .folder.is-open {
@@ -1238,7 +1238,7 @@ a {
   border-radius: 0 1.4rem 1.4rem 0;
   background: inherit;
   color: inherit;
-  transition: left 0.9s var(--ease-curtain);
+  transition: left 0.9s var(--ease-curtain), transform 0.4s var(--ease-out);
 }
 
 .folder--charcoal .folder__tab {
@@ -1266,6 +1266,13 @@ a {
   transform: translateX(0.8rem);
 }
 
+/* a closed folder lifts out of the stack a little when pointed at */
+@media (hover: hover) {
+  .folder:not(.is-open):hover {
+    translate: 0 -1.6rem;
+  }
+}
+
 .folder__sheet {
   position: absolute;
   left: 21.8rem;
@@ -1291,19 +1298,34 @@ a {
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
 }
 
-.folder__sheet img {
+/* Ascending: the photo is pulled up out of the folder (its top edge rises from the bottom),
+   settles from a slight zoom, then keeps rising slowly with the scroll (--rise, 0 to 1, set in JS).
+   The resting zoom (1.04) leaves 2% spare at each edge; the drift (3%, so 1.5% each way) must stay inside it. */
+.folder__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.55s var(--ease-curtain);
+}
+
+.folders.is-live .folder.is-open .folder__photo {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.05s var(--ease-out) 0.2s;
+}
+
+.folder__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transform: translateY(18%);
-  transition: opacity 0.7s, transform 1s var(--ease-out);
+  scale: 1.22;
+  translate: 0 calc((0.5 - var(--rise, 0.5)) * 3%);
+  transition: scale 0.55s var(--ease-curtain), translate 0.35s var(--ease-out);
 }
 
-.folder.is-open .folder__sheet img {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.35s;
+.folders.is-live .folder.is-open .folder__photo img {
+  scale: 1.04;
+  transition: scale 1.6s var(--ease-out) 0.2s, translate 0.35s var(--ease-out);
 }
 
 .folder__caption {
@@ -1317,15 +1339,24 @@ a {
   font-size: 3.4rem;
   line-height: 4.6rem;
   color: #fff;
-  opacity: 0;
-  transform: translateY(4rem);
-  transition: opacity 0.6s, transform 0.9s var(--ease-out);
 }
 
-.folder.is-open .folder__caption {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.6s;
+/* the caption lands word by word, each word rising out of its own line mask */
+.folder__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.folder__word > span {
+  display: inline-block;
+  translate: 0 110%;
+  transition: translate 0.35s var(--ease-out);
+}
+
+.folders.is-live .folder.is-open .folder__word > span {
+  translate: 0 0;
+  transition: translate 0.9s var(--ease-out) calc(0.75s + var(--w) * 40ms);
 }
 
 /* ---------- Creative studio statement ---------- */
