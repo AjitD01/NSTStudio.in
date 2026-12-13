@@ -1,3 +1,6 @@
+# The old Netlify address sends visitors and Google to the real domain (one copy of the site)
+https://nststudioin.netlify.app/*  https://nststudio.in/:splat  301!
+
 # Pages drawn by the app: serve it with 200 so direct links and Google can open them
 /about                          /index.html  200
 /blog                           /index.html  200
