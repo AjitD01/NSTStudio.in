@@ -17,6 +17,7 @@ import { BlogPage } from './components/BlogPage';
 import { BlogPostPage } from './components/BlogPostPage';
 import { AboutPage } from './components/AboutPage';
 import { useRoute } from './state/router';
+import { usePageHead } from './state/pageHead';
 import { useRevealOnScroll } from './hooks/useInView';
 
 /** Section order follows NST WEB PROTOTYPE REF 1 top to bottom. */
@@ -39,6 +40,7 @@ const HomePage: React.FC = () => (
 export const App: React.FC = () => {
   const route = useRoute();
   useRevealOnScroll(route);
+  usePageHead(route);
 
   return (
     <div className="app">

@@ -1,0 +1,6 @@
+# Pages drawn by the app: serve it with 200 so direct links and Google can open them
+/about                          /index.html  200
+/blog                           /index.html  200
+/blog/transparent-storytelling  /index.html  200
+# Any other address: the app still loads, but search engines get a real 404
+/*                              /index.html  404

@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { scrollToSection, type Route } from '../state/router';
+import { currentPath, goToPath, PATHS, scrollToSection, type Route } from '../state/router';
 import { prefersReducedMotion } from '../hooks/useInView';
 
 type Stage = 'idle' | 'land' | 'reveal';
 
-const HASH: Record<Route, string> = { home: '#/', blog: '#/blog', about: '#/about', post: '#/blog/transparent-storytelling' };
 const LABEL: Record<Route, string> = { home: 'Home.', blog: 'Blog.', about: 'About Us.', post: 'Blog.' };
 
 /**
@@ -22,17 +21,17 @@ export const PageTransition: React.FC = () => {
 
     const onNavigate = (e: Event) => {
       const { route, sectionId } = (e as CustomEvent<{ route: Route; sectionId?: string }>).detail;
-      const current = window.location.hash || '#/';
+      const current = currentPath();
 
       // In-page jumps on the same page don't need the transition.
-      if (HASH[route] === current) {
+      if (PATHS[route] === current) {
         if (sectionId) scrollToSection(sectionId);
         else window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
       const swap = () => {
-        window.location.hash = HASH[route];
+        goToPath(route);
         window.scrollTo({ top: 0 });
         if (sectionId) requestAnimationFrame(() => scrollToSection(sectionId));
       };
