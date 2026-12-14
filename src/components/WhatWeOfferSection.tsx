@@ -41,6 +41,14 @@ const OFFERS: Offer[] = [
     steps: ['Content Strategy', 'Social Media', 'Reels', 'Static Creatives', 'Paid Ads', 'Promotional Content'],
     image: '/brand/p47_0.jpg',
   },
+  {
+    title: 'Website Design & Development',
+    tagline: 'Build a digital experience that brings your brand to life.',
+    description:
+      'We create websites that combine thoughtful design, clear communication, and seamless functionality to turn visitors into customers.',
+    steps: ['Website Strategy', 'UI/UX Design', 'Website Design', 'Website Development', 'E-commerce', 'SEO & Optimisation'],
+    image: '/brand/p32_0.jpg',
+  },
 ];
 
 export const WhatWeOfferSection: React.FC = () => {
