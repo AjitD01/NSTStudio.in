@@ -43,7 +43,6 @@ npm run build
 ## ✦ Studio & Socials
 
 - **Instagram:** [@nststudio.in](https://www.instagram.com/nststudio.in/)
-- **Inquiries:** `nststudio.in@gmail.com`
-- **Location:** Surat / Mumbai, India
+- **Location:** India
 
 © 2024–2026 NST Studio. All Rights Reserved.

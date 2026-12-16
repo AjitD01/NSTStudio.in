@@ -1521,27 +1521,22 @@ a {
   gap: 5rem;
   white-space: nowrap;
   transform: translate(100vw, -50%);
-  animation: walker-travel 13s linear infinite;
+  animation: walker-travel 20s linear infinite;
 }
 
 .walker__figure {
   flex: 0 0 auto;
   width: 11rem;
+  aspect-ratio: 177 / 305;
+  /* the studio's walk cycle: 15 frames side by side, played at the video's 24 fps */
+  background: url('/nst/character/walk-cycle.webp') 0 0 / 1500% 100% no-repeat;
+  animation: walk-cycle 0.625s steps(15) infinite;
 }
 
-.walker__figure img {
-  width: 100%;
-  animation: walk-step 0.9s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-
-@keyframes walk-step {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.5deg);
-  }
-  50% {
-    transform: translateY(-1rem) rotate(1.5deg);
+/* 15 / 14 of the way, so that each of the 15 steps lands exactly on a frame */
+@keyframes walk-cycle {
+  to {
+    background-position-x: 107.142857%;
   }
 }
 
@@ -2745,7 +2740,7 @@ a {
   }
 
   .walker__group {
-    animation-duration: 8s;
+    animation-duration: 14s;
   }
 
   .contact__head {

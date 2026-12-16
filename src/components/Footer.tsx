@@ -2,7 +2,6 @@ import React from 'react';
 import { navigate, type Route } from '../state/router';
 import { WHATSAPP_DISPLAY, whatsappLink } from '../state/contact';
 
-const STUDIO_PHONE = '+91 86511 78652';
 
 const PAGE_LINKS: { label: string; route: Route; sectionId?: string }[] = [
   { label: 'About', route: 'about' },
@@ -75,9 +74,8 @@ export const Footer: React.FC = () => {
 
       <div className="footer__bottom" data-reveal>
         <div className="footer__contact">
-          <a href={`tel:${STUDIO_PHONE.replace(/\s/g, '')}`}>{STUDIO_PHONE}</a>
           <a className="footer__mail" href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp {WHATSAPP_DISPLAY}</a>
-          <span className="footer__muted">Pune &amp; Mumbai, Maharashtra, India</span>
+          <span className="footer__muted">India</span>
         </div>
         <p className="footer__about">
           With NST, your brand gets more than just a design. We uncover the story behind it and
