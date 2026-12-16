@@ -1,5 +1,6 @@
 import React from 'react';
 import { LandText } from './LandText';
+import { navigate } from '../state/router';
 
 /** One run of the ticker; it is printed twice so the scroll can loop without a gap. */
 const Ticker: React.FC = () => (
@@ -16,28 +17,26 @@ export const ServicesSection: React.FC = () => (
       <LandText text="Service" />
       <span className="red-dot land__dot">.</span>
     </h2>
-    <div className="offer-banner" data-reveal>
-      {/* the studio's turning reel; the words on top follow its artboard */}
-      <video
-        className="offer-banner__video"
-        src="/proto/service-reel.mp4"
-        poster="/proto/service-reel.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      />
-      <p className="sr-only">Limited time offer</p>
-      <div className="offer-banner__ticker" aria-hidden="true">
+    <button
+      type="button"
+      className="offer-banner"
+      onClick={() => navigate('home', 'contact-section')}
+      data-reveal
+    >
+      {/* the studio's reel; a second copy, cut to the circle of holes, turns on the hub.
+          The words on top follow the studio's artboard. */}
+      <img className="offer-banner__art" src="/proto/service-reel.webp" alt="" width="1920" height="1098" />
+      <img className="offer-banner__art offer-banner__spin" src="/proto/service-reel.webp" alt="" />
+      <span className="sr-only">Limited time offer. Contact us about </span>
+      <span className="offer-banner__ticker" aria-hidden="true">
         <Ticker />
         <Ticker />
-      </div>
-      <p className="offer-banner__words">
+      </span>
+      <span className="offer-banner__words">
         <span className="offer-banner__brand">Branding</span>{' '}
         <em className="offer-banner__on">on your</em>{' '}
         <span className="offer-banner__budget">budget</span>
-      </p>
-    </div>
+      </span>
+    </button>
   </section>
 );

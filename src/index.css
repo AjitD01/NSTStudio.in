@@ -979,18 +979,36 @@ a {
 /* the offer banner: positions and sizes are the studio's artboard, in shares of its width */
 .offer-banner {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
   aspect-ratio: 1920 / 1098;
   container-type: inline-size;
   overflow: hidden;
   background: #fff;
 }
 
-.offer-banner__video {
+.offer-banner__art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* centre and radius of the holes, measured on the 1920 x 1098 artwork */
+.offer-banner__spin {
+  clip-path: circle(19.57% at 72.26% 47.92%);
+  transform-origin: 72.26% 47.92%;
+  animation: offer-reel 14s linear infinite;
+}
+
+@keyframes offer-reel {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .offer-banner__ticker {
