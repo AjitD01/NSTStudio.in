@@ -3,6 +3,7 @@ import { navigate, type Route } from '../state/router';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/nststudio.in/';
 const LINKEDIN_URL = 'https://www.linkedin.com/company/nststudio/';
+const BEHANCE_URL = 'https://www.behance.net/nststudio1';
 
 const MENU_LINKS: { label: string; route: Route; sectionId?: string }[] = [
   { label: 'Home', route: 'home' },
@@ -41,6 +42,8 @@ export const Header: React.FC = () => {
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram">In</a>
             <span className="nav-social__sep">|</span>
             <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+            <span className="nav-social__sep">|</span>
+            <a href={BEHANCE_URL} target="_blank" rel="noreferrer" aria-label="Behance">Be</a>
           </span>
           {/* "+" icon morphs into "=" on hover, then opens the floating menu */}
           <button
@@ -97,6 +100,7 @@ export const Header: React.FC = () => {
             <div className="floating-menu__social">
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>Instagram</a>
               <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>LinkedIn</a>
+              <a href={BEHANCE_URL} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>Behance</a>
             </div>
           </div>
         </div>
