@@ -1011,6 +1011,15 @@ a {
   }
 }
 
+.offer-banner__words,
+.offer-banner__ticker {
+  font-family: 'Satoshi', var(--font-nst);
+}
+
+.offer-banner__words {
+  fill: #1e1e1e;
+}
+
 .offer-banner__ticker {
   position: absolute;
   top: 4.2%;

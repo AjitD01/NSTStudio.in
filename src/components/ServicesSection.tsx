@@ -32,8 +32,14 @@ export const ServicesSection: React.FC = () => (
         <Ticker />
         <Ticker />
       </span>
-      {/* the lettering is traced from that artboard: b and d open at the top, g at the bottom */}
-      <img className="offer-banner__art" src="/proto/service-words.svg" alt="" />
+      {/* Satoshi, placed in the artboard's own 1406 x 804 units. The red block stops just short of
+          the tips of b, d (top) and g (bottom), so those letters open into the white. */}
+      <svg className="offer-banner__art offer-banner__words" viewBox="0 0 1406 804" aria-hidden="true">
+        <text x="63" y="403" fontSize="112.8" fontWeight="300">Branding</text>
+        <text x="75" y="471" fontSize="75.5" fontWeight="300" fontStyle="italic">on your</text>
+        <rect x="48" y="491" width="693" height="198" fill="#ea3e33" />
+        <text x="59" y="642" fontSize="206.4" fontWeight="500" fill="#fff">budget</text>
+      </svg>
     </button>
   </section>
 );
