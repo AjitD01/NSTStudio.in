@@ -3,9 +3,8 @@ import { useInView } from '../hooks/useInView';
 import { FilmReel } from './FilmReel';
 
 /**
- * "NST is a Creative Studio shaping Your Brand Story and Daring ideas" plays first,
- * then resolves into the final statement once the section is in view. The film reels turn
- * along with the text.
+ * Two statements take turns, over and over, from the moment the section comes into view.
+ * The film reels turn along with the text.
  */
 export const StudioStatement: React.FC = () => {
   const { ref, inView } = useInView<HTMLElement>(0.45);
@@ -13,9 +12,9 @@ export const StudioStatement: React.FC = () => {
 
   useEffect(() => {
     if (!inView) return undefined;
-    const t = setTimeout(() => setResolved(true), 2200);
+    const t = setTimeout(() => setResolved((v) => !v), resolved ? 3500 : 2600);
     return () => clearTimeout(t);
-  }, [inView]);
+  }, [inView, resolved]);
 
   return (
     <section ref={ref} className={`statement ${inView ? 'is-visible' : ''} ${resolved ? 'is-resolved' : ''}`}>

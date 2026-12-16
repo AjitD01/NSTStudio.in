@@ -976,20 +976,86 @@ a {
   padding: 9rem var(--gutter) 5rem;
 }
 
-.service__image {
-  aspect-ratio: 3840 / 1750;
+/* the offer banner: positions and sizes are the studio's artboard, in shares of its width */
+.offer-banner {
+  position: relative;
+  aspect-ratio: 1920 / 1098;
+  container-type: inline-size;
   overflow: hidden;
+  background: #fff;
 }
 
-.service__image img {
+.offer-banner__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s var(--ease-out);
 }
 
-.service__image:hover img {
-  transform: scale(1.02);
+.offer-banner__ticker {
+  position: absolute;
+  top: 4.2%;
+  left: 0;
+  display: flex;
+  width: max-content;
+  font-weight: 300;
+  font-size: max(1.85cqw, 11px);
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: offer-ticker 24s linear infinite;
+}
+
+.offer-banner__run {
+  display: flex;
+}
+
+.offer-banner__run span {
+  padding-right: 1.8em;
+  color: #1e1e1e;
+}
+
+.offer-banner__run span:nth-child(even) {
+  color: #ea3e33;
+}
+
+@keyframes offer-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.offer-banner__words {
+  position: absolute;
+  left: 3.4%;
+  top: 41%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #1e1e1e;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.offer-banner__brand {
+  margin-left: 1.5cqw;
+  font-size: 8cqw;
+}
+
+.offer-banner__on {
+  margin: -0.6cqw 0 0 1.9cqw;
+  font-size: 5.4cqw;
+}
+
+.offer-banner__budget {
+  padding: 0 1.6cqw;
+  background: #ea3e33;
+  color: #fff;
+  font-weight: 400;
+  font-size: 14.6cqw;
+  line-height: 0.98;
+  padding-bottom: 1.4cqw;
 }
 
 /* ---------- What we offer ---------- */
@@ -2631,10 +2697,6 @@ a {
     padding: 6rem 3rem 5rem;
   }
 
-  .service__image {
-    height: 60rem;
-  }
-
   .offer__title {
     font-size: 9rem;
     padding: 8rem 3rem 3rem;
@@ -2987,16 +3049,6 @@ a {
   .connect-btn__arrow {
     width: 3rem;
     height: 3rem;
-  }
-
-  /* Service: whole card (ring to NST logo) in frame, box stays screen-wide */
-  .service__image {
-    aspect-ratio: auto;
-    height: 47rem;
-  }
-
-  .service__image img {
-    object-position: 60% 0;
   }
 
   .offer__intro {
