@@ -72,7 +72,7 @@ img {
 .pill-btn:active,
 .round-btn:active,
 .query-card__btn:active,
-.footer__form button:active,
+.footer__wa:active,
 .us-bubble:active,
 .contact__submit:active {
   scale: 0.97;
@@ -2265,49 +2265,22 @@ a {
   margin-top: 3.6rem;
 }
 
-.footer__form {
-  display: flex;
+.footer__wa {
+  display: inline-flex;
   align-items: center;
-  max-width: 42rem;
+  min-height: max(5.6rem, 44px);
   margin-top: 4rem;
-  padding-bottom: 1.4rem;
-  border-bottom: 1px solid #4a4a4a;
-}
-
-.footer__form input {
-  flex: 1;
-  font-weight: 300;
-  font-size: 2.2rem;
-  outline: none;
-}
-
-.footer__form input::placeholder {
-  color: #8a8a8a;
-}
-
-.footer__form button {
-  display: grid;
-  place-items: center;
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
+  padding: 0 3.2rem;
+  border-radius: 3.2rem;
   background: var(--red);
   color: #fff;
-  transition: transform 0.3s var(--ease-out);
+  font-weight: 600;
+  font-size: max(2rem, 14px);
+  transition: background 0.3s, scale 0.2s;
 }
 
-.footer__form button:hover {
-  transform: translateX(0.6rem);
-}
-
-.footer__form svg {
-  width: 2rem;
-  height: 2rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.footer__wa:hover {
+  background: #d91414;
 }
 
 .footer__links {
@@ -3133,10 +3106,6 @@ a {
   .footer__about {
     font-size: 2.6rem;
     line-height: 3.8rem;
-  }
-
-  .footer__form input {
-    font-size: 2.8rem;
   }
 
   .footer__links li {

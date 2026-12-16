@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../hooks/useInView';
 import { LandText } from './LandText';
+import { whatsappLink } from '../state/contact';
 
-const STUDIO_EMAIL = 'nststudio.in@gmail.com';
 // Storyteller poses cycled beside the heading ("Character pose animation").
 const POSES = ['/nst/character/ch1.png', '/nst/character/ch2.png', '/nst/character/ch3.png', '/nst/character/ch4.png'];
 
@@ -19,13 +19,19 @@ export const ContactSection: React.FC = () => {
   const update = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  // No backend yet: hand the enquiry to the visitor's mail client, addressed to the studio.
+  // No backend: open WhatsApp with the enquiry typed in, addressed to the studio. The visitor presses send there.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nWhatsapp: ${form.whatsapp}\n\n${form.about}`;
-    window.location.href =
-      `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(`Begin your Story — ${form.name}`)}` +
-      `&body=${encodeURIComponent(body)}`;
+    const text = `Hello NST Studio,\n\nName: ${form.name}\nWhatsapp: ${form.whatsapp}\nEmail: ${form.email}\n\n${form.about}`;
+    // a real link click: window.open with noopener can leave a blank page on the way to WhatsApp
+    const link = Object.assign(document.createElement('a'), {
+      href: whatsappLink(text),
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    });
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   };
 
   return (

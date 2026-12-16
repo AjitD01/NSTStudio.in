@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { navigate, type Route } from '../state/router';
+import { WHATSAPP_DISPLAY, whatsappLink } from '../state/contact';
 
-const STUDIO_EMAIL = 'nststudio.in@gmail.com';
 const STUDIO_PHONE = '+91 86511 78652';
 
 const PAGE_LINKS: { label: string; route: Route; sectionId?: string }[] = [
@@ -35,22 +35,12 @@ export const SignOff: React.FC = () => (
         <br />
         a Simple <span className="red">Hello</span> / <span className="red">Namastey</span>
       </p>
-      <a className="hello__email" href={`mailto:${STUDIO_EMAIL}`} data-reveal style={{ transitionDelay: '450ms' }}>{STUDIO_EMAIL}</a>
+      <a className="hello__email" href={whatsappLink()} target="_blank" rel="noreferrer" data-reveal style={{ transitionDelay: '450ms' }}>WhatsApp {WHATSAPP_DISPLAY}</a>
     </section>
   </>
 );
 
 export const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-
-  // No newsletter backend yet: open a pre-addressed subscription email.
-  const subscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    window.location.href =
-      `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent('Newsletter subscription')}` +
-      `&body=${encodeURIComponent(`Please add ${email} to the NST newsletter.`)}`;
-  };
-
   return (
     <footer className="footer">
       <div className="footer__top" data-reveal>
@@ -60,21 +50,8 @@ export const Footer: React.FC = () => {
 
         <div className="footer__news">
           <h2 className="footer__heading">Stay<br />connected</h2>
-          <p className="footer__muted">Join our newsletter and stay updated on the latest stories from the studio.</p>
-          <form className="footer__form" onSubmit={subscribe}>
-            <input
-              type="email"
-              placeholder="E-mail"
-              aria-label="E-mail"
-              maxLength={160}
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button type="submit" aria-label="Subscribe">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-            </button>
-          </form>
+          <p className="footer__muted">Message us on WhatsApp and tell us your story.</p>
+          <a className="footer__wa" href={whatsappLink()} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
         </div>
 
         <nav className="footer__links" aria-label="Footer">
@@ -98,7 +75,7 @@ export const Footer: React.FC = () => {
       <div className="footer__bottom" data-reveal>
         <div className="footer__contact">
           <a href={`tel:${STUDIO_PHONE.replace(/\s/g, '')}`}>{STUDIO_PHONE}</a>
-          <a className="footer__mail" href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
+          <a className="footer__mail" href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp {WHATSAPP_DISPLAY}</a>
           <span className="footer__muted">Pune &amp; Mumbai, Maharashtra, India</span>
         </div>
         <p className="footer__about">
