@@ -27,16 +27,13 @@ export const ServicesSection: React.FC = () => (
           The words on top follow the studio's artboard. */}
       <img className="offer-banner__art" src="/proto/service-reel.webp" alt="" width="1920" height="1098" />
       <img className="offer-banner__art offer-banner__spin" src="/proto/service-reel.webp" alt="" />
-      <span className="sr-only">Limited time offer. Contact us about </span>
+      <span className="sr-only">Branding on your budget. Limited time offer. Contact us.</span>
       <span className="offer-banner__ticker" aria-hidden="true">
         <Ticker />
         <Ticker />
       </span>
-      <span className="offer-banner__words">
-        <span className="offer-banner__brand">Branding</span>{' '}
-        <em className="offer-banner__on">on your</em>{' '}
-        <span className="offer-banner__budget">budget</span>
-      </span>
+      {/* the lettering is traced from that artboard: b and d open at the top, g at the bottom */}
+      <img className="offer-banner__art" src="/proto/service-words.svg" alt="" />
     </button>
   </section>
 );
