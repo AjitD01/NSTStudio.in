@@ -23,7 +23,7 @@ const OFFERS: Offer[] = [
     description:
       'We turn brand stories into packaging that attracts attention, communicates value, and stays memorable.',
     steps: ['Packaging Strategy', 'Concept', 'Packaging Design', 'Label Design', 'Product Visuals', 'Print Artwork'],
-    image: '/brand/p61_0.png',
+    image: '/brand/p61_0.jpg',
   },
   {
     title: 'Campaigns',

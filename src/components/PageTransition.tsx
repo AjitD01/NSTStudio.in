@@ -4,7 +4,7 @@ import { prefersReducedMotion } from '../hooks/useInView';
 
 type Stage = 'idle' | 'land' | 'reveal';
 
-const LABEL: Record<Route, string> = { home: 'Home.', blog: 'Blog.', about: 'About Us.', post: 'Blog.' };
+const LABEL: Record<Route, string> = { home: 'Home.', projects: 'Projects.', blog: 'Blog.', about: 'About Us.', post: 'Blog.' };
 
 /**
  * Prototype "Page transition animation": the destination's name drops in letter by
@@ -31,9 +31,13 @@ export const PageTransition: React.FC = () => {
       }
 
       const swap = () => {
-        goToPath(route);
-        window.scrollTo({ top: 0 });
-        if (sectionId) requestAnimationFrame(() => scrollToSection(sectionId));
+        goToPath(route, route === 'projects' && sectionId ? `#${sectionId}` : '');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (sectionId && route !== 'projects') {
+          // jump while the curtain still covers the page, and again once pictures above have their height
+          requestAnimationFrame(() => scrollToSection(sectionId, 'instant'));
+          timers.push(setTimeout(() => scrollToSection(sectionId, 'instant'), 600));
+        }
       };
 
       if (prefersReducedMotion()) {

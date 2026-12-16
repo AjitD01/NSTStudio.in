@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useInView } from '../hooks/useInView';
+import { FilmReel } from './FilmReel';
 
 /**
  * "NST is a Creative Studio shaping Your Brand Story and Daring ideas" plays first,
- * then resolves into the final statement once the section is in view.
+ * then resolves into the final statement once the section is in view. The film reels turn
+ * along with the text.
  */
 export const StudioStatement: React.FC = () => {
   const { ref, inView } = useInView<HTMLElement>(0.45);
@@ -17,8 +19,8 @@ export const StudioStatement: React.FC = () => {
 
   return (
     <section ref={ref} className={`statement ${inView ? 'is-visible' : ''} ${resolved ? 'is-resolved' : ''}`}>
-      <img className="statement__reel statement__reel--a" src="/proto/reel-a.svg" width="382" height="410" alt="" aria-hidden="true" />
-      <img className="statement__reel statement__reel--b" src="/proto/reel-b.svg" width="382" height="410" alt="" aria-hidden="true" />
+      <FilmReel variant="a" className="statement__reel statement__reel--a" />
+      <FilmReel variant="b" className="statement__reel statement__reel--b" />
       <span className="cross cross--s1" aria-hidden="true" />
       <span className="cross cross--s2" aria-hidden="true" />
       <span className="cross cross--s3" aria-hidden="true" />

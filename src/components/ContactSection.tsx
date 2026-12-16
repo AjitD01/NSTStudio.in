@@ -43,27 +43,24 @@ export const ContactSection: React.FC = () => {
       </div>
 
       <form className="contact__card" onSubmit={handleSubmit} data-reveal>
-        <div className="contact__row">
+        <div className="contact__fields">
           <label className="field">
-            <span>Name:</span>
-            <input type="text" name="name" autoComplete="name" maxLength={120} required value={form.name} onChange={update('name')} />
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Name*" autoComplete="name" maxLength={120} required value={form.name} onChange={update('name')} />
           </label>
           <label className="field">
-            <span>Email:</span>
-            <input type="email" name="email" autoComplete="email" maxLength={160} required value={form.email} onChange={update('email')} />
+            <span>Whatsapp</span>
+            <input type="tel" name="whatsapp" placeholder="Whatsapp*" autoComplete="tel" maxLength={20} pattern="[0-9+\(\)\s\-]{6,20}" title="Phone number, 6 to 20 digits" required value={form.whatsapp} onChange={update('whatsapp')} />
           </label>
-        </div>
-        <div className="contact__row">
           <label className="field">
-            <span>Whatsapp:</span>
-            <input type="tel" name="whatsapp" autoComplete="tel" maxLength={20} pattern="[0-9+()\s-]{6,20}" value={form.whatsapp} onChange={update('whatsapp')} />
+            <span>Email</span>
+            <input type="email" name="email" placeholder="Email*" autoComplete="email" maxLength={160} required value={form.email} onChange={update('email')} />
           </label>
         </div>
-        <label className="field field--area">
-          <span>tell about you</span>
-          <textarea name="about" rows={3} maxLength={2000} required value={form.about} onChange={update('about')} />
-        </label>
-        <button type="submit" className="contact__submit">ON YOU</button>
+        <div className="contact__message">
+          <textarea name="about" aria-label="Your message" placeholder="your message" maxLength={2000} required value={form.about} onChange={update('about')} />
+          <button type="submit" className="contact__submit">Send a message</button>
+        </div>
       </form>
     </section>
   );

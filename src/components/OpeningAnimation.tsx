@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../hooks/useInView';
 
-type Phase = 'text' | 'swoosh' | 'crack' | 'exit' | 'done';
+type Phase = 'text' | 'swoosh' | 'exit' | 'done';
 
 const Tag: React.FC<{ hidden?: boolean }> = ({ hidden }) => (
   <div className="opening__stage" aria-hidden={hidden}>
@@ -14,7 +14,7 @@ const Tag: React.FC<{ hidden?: boolean }> = ({ hidden }) => (
 
 /**
  * Prototype "Page opening animation": "Story First." appears, the red swoosh is drawn,
- * a red hairline cracks across the middle and the screen breaks apart top and bottom.
+ * then the screen breaks apart top and bottom.
  * Both halves render the same tag, each clipped to its half, so the split runs through it.
  */
 export const OpeningAnimation: React.FC = () => {
@@ -25,12 +25,11 @@ export const OpeningAnimation: React.FC = () => {
     document.body.style.overflow = 'hidden';
     const timers = [
       setTimeout(() => setPhase('swoosh'), 900),
-      setTimeout(() => setPhase('crack'), 2000),
-      setTimeout(() => setPhase('exit'), 2450),
+      setTimeout(() => setPhase('exit'), 2200),
       setTimeout(() => {
         setPhase('done');
         document.body.style.overflow = '';
-      }, 3500),
+      }, 3250),
     ];
     return () => {
       timers.forEach(clearTimeout);
@@ -48,7 +47,6 @@ export const OpeningAnimation: React.FC = () => {
       <div className="opening__half opening__half--bottom">
         <Tag hidden />
       </div>
-      <span className="opening__crack" aria-hidden="true" />
     </div>
   );
 };

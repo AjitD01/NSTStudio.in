@@ -9,6 +9,11 @@
     "title": "About | NST Studio — Nikunj Storytelling Studio",
     "description": "NST Studio uncovers the story behind a brand, gives it direction, and builds the visual and verbal world around it: work that is felt and remembered."
   },
+  "projects": {
+    "path": "/projects",
+    "title": "Projects | NST Studio — Branding, Packaging, Campaigns",
+    "description": "Branding, packaging, campaign, advertising and website work by NST Studio, the storytelling studio in Pune & Mumbai."
+  },
   "blog": {
     "path": "/blog",
     "title": "Blog | NST Studio — Storytelling and Brands",

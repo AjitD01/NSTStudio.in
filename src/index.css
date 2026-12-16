@@ -253,32 +253,8 @@ a {
 }
 
 .opening--swoosh .opening__swoosh,
-.opening--crack .opening__swoosh,
 .opening--exit .opening__swoosh {
   clip-path: inset(0 0 0 0);
-}
-
-/* red hairline cracks across the seam just before the halves part */
-.opening__crack {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.45s var(--ease-out), opacity 0.4s;
-}
-
-.opening--crack .opening__crack {
-  transform: scaleX(1);
-}
-
-.opening--exit .opening__crack {
-  transform: scaleX(1);
-  opacity: 0;
 }
 
 .opening--exit .opening__half--top {
@@ -1221,6 +1197,11 @@ a {
   color: #fff;
 }
 
+.folder--slate {
+  background: #5c5c5c;
+  color: #fff;
+}
+
 .folder--red {
   background: var(--red);
   color: #fff;
@@ -1247,6 +1228,10 @@ a {
 
 .folder--graphite .folder__tab {
   background: #444;
+}
+
+.folder--slate .folder__tab {
+  background: #505050;
 }
 
 .folder.is-open .folder__tab {
@@ -1357,6 +1342,61 @@ a {
 .folders.is-live .folder.is-open .folder__word > span {
   translate: 0 0;
   transition: translate 0.9s var(--ease-out) calc(0.75s + var(--w) * 40ms);
+}
+
+/* the whole open photo is the link; its arrow sits in the corner */
+.folder__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.folder__link:focus-visible {
+  outline-offset: -0.6rem;
+}
+
+.folder__link svg {
+  position: absolute;
+  right: 4rem;
+  bottom: 4.6rem;
+  width: 5.4rem;
+  height: 5.4rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+  transition: translate 0.4s var(--ease-out);
+}
+
+.folder__link:hover svg {
+  translate: 1rem 0;
+}
+
+/* ---------- Film reel: the bubble stays, its holes turn ---------- */
+
+.reel img {
+  width: 100%;
+}
+
+.reel__holes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--light);
+}
+
+.reel__spin {
+  animation: reel-turn 9s linear infinite paused;
+}
+
+.statement.is-visible .reel__spin {
+  animation-play-state: running;
+}
+
+@keyframes reel-turn {
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 /* ---------- Creative studio statement ---------- */
@@ -1573,103 +1613,90 @@ a {
 .contact__card {
   position: relative;
   margin: 0 var(--gutter);
-  min-height: 0;
-  padding: 8.4rem 11rem 10rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rem;
+  padding: 8.4rem 11rem;
   border-radius: 2.4rem;
   background: var(--ink);
   color: #fff;
 }
 
-.contact__row {
+.contact__fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 4.4rem;
-  padding-left: 0;
-  column-gap: 8rem;
+  align-content: space-between;
+  gap: 4.4rem;
 }
 
-.field {
-  display: flex;
-  align-items: baseline;
-  gap: 1.8rem;
-  font-weight: 200;
-  font-size: 3.4rem;
-  line-height: 4.2rem;
+.field span {
+  display: block;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 3.4rem;
 }
 
 .field input {
-  width: auto;
-  height: 4.4rem;
-  padding: 0 0.4rem;
+  width: 100%;
+  height: 6rem;
   font-weight: 300;
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   color: #fff;
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 1.2rem, transparent 1.2rem 1.8rem);
-  background-size: 1.8rem 0.2rem;
-  background-repeat: repeat-x;
-  background-position: left bottom;
+  border-bottom: 1px solid #6b6b6b;
+  border-radius: 0;
   outline: none;
-  transition: background-image 0.3s;
-  flex: 1;
-  min-width: 0;
+  transition: border-color 0.3s;
+}
+
+.field input::placeholder {
+  color: #8c8c8c;
 }
 
 .field input:focus {
-  background-image: linear-gradient(90deg, var(--red) 0 1.2rem, transparent 1.2rem 1.8rem);
+  border-color: var(--red);
+  box-shadow: 0 1px 0 var(--red);
 }
 
-.field--area {
+.contact__message {
+  display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-top: 0;
+  gap: 2.8rem;
 }
 
-.field textarea {
+.contact__message textarea {
+  flex: 1;
   width: 100%;
-  height: 16rem;
-  padding: 2rem 2.4rem;
-  border-radius: 1.4rem;
-  background: #f9f9f9;
+  min-height: 30rem;
+  padding: 2.4rem 2.8rem;
+  border-radius: 1.2rem;
+  background: #d4d4d4;
   color: #111;
   font-weight: 300;
-  font-size: 2.2rem;
-  line-height: 3.2rem;
+  font-size: 2.4rem;
+  line-height: 3.4rem;
   resize: none;
   outline: none;
 }
 
-.field textarea:focus {
+.contact__message textarea::placeholder {
+  color: #555;
+}
+
+.contact__message textarea:focus {
   box-shadow: 0 0 0 0.3rem var(--red);
 }
 
-/* "Transparent" button */
 .contact__submit {
-  position: absolute;
-  right: 11rem;
-  bottom: 4rem;
-  font-weight: 200;
-  font-size: 3rem;
-  letter-spacing: 0.02em;
-  color: #fff;
-  background: transparent;
-}
-
-.contact__submit::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.6rem;
-  height: 2px;
+  height: 6.8rem;
+  border-radius: 1.2rem;
   background: var(--red);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.4s var(--ease-out);
+  font-weight: 500;
+  font-size: 2.6rem;
+  color: #fff;
+  transition: background 0.3s, scale 0.2s;
 }
 
-.contact__submit:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.contact__submit:hover {
+  background: #d91414;
 }
 
 /* ---------- Reviews ---------- */
@@ -2767,33 +2794,30 @@ a {
   }
 
   .contact__card {
-    margin: 0 3rem;
-    min-height: 0;
-    padding: 8rem 4rem 16rem;
-  }
-
-  .contact__row {
     grid-template-columns: 1fr;
-    gap: 3rem;
-    padding-left: 0;
-    margin-bottom: 3rem;
+    gap: 5rem;
+    margin: 0 3rem;
+    padding: 6rem 4rem;
   }
 
-  .field {
-    font-size: 5.6rem;
-    line-height: 7rem;
-    flex-wrap: wrap;
+  .field span {
+    font-size: 3.2rem;
+    line-height: 4.2rem;
+  }
+
+  .field input,
+  .contact__message textarea {
+    font-size: 3rem;
+    line-height: 4.2rem;
   }
 
   .field input {
-    flex: 1;
-    width: auto;
-    min-width: 20rem;
-    font-size: 3.4rem;
+    height: 7.6rem;
   }
 
   .contact__submit {
-    font-size: 5rem;
+    height: 8.4rem;
+    font-size: 3.2rem;
   }
 
   .reviews {
@@ -3054,15 +3078,6 @@ a {
   .statement__reel--b {
     right: 3rem;
     top: 86rem;
-  }
-
-  .field input {
-    font-size: 2.8rem;
-  }
-
-  .field textarea {
-    font-size: 2.6rem;
-    line-height: 3.8rem;
   }
 
   /* Reviews: rating card sized to its content */
@@ -3347,5 +3362,180 @@ a {
 
   .post__body blockquote {
     font-size: 3.4rem;
+  }
+}
+
+/* ---------- Projects page: category tabs, cards, one wide picture ---------- */
+
+.work {
+  background: #fff;
+  padding: 6rem var(--gutter) 14rem;
+}
+
+.work__back {
+  display: grid;
+  place-items: center;
+  width: max(6rem, 44px);
+  height: max(6rem, 44px);
+  margin-left: -1rem;
+}
+
+.work__back svg {
+  width: 4rem;
+  height: 4rem;
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.4;
+  transition: translate 0.4s var(--ease-out);
+}
+
+.work__back:hover svg {
+  translate: -0.6rem 0;
+}
+
+.work__tabs {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6rem;
+  margin-top: 4rem;
+  min-height: 9rem;
+}
+
+.work__tab {
+  font-size: 3rem;
+  line-height: 1.3;
+  color: #6f6f6f;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.work__tab:hover {
+  color: #111;
+}
+
+.work__tab.is-active {
+  font-weight: 500;
+  font-size: 6.4rem;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+
+.work__tab.is-active .work__dot {
+  color: var(--red);
+}
+
+.work__panel {
+  animation: fade-up 0.6s var(--ease-out);
+}
+
+.work__caption {
+  margin-top: 1rem;
+  font-weight: 300;
+  font-size: 2.6rem;
+  line-height: 3.6rem;
+  color: #333;
+}
+
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.work-card__media {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: #eee;
+}
+
+.work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.work-card:hover .work-card__media img {
+  transform: scale(1.04);
+}
+
+.work-card__kind {
+  margin-top: 2.2rem;
+  font-size: max(1.8rem, 13px);
+  color: #6a6a6a;
+}
+
+.work-card__title {
+  margin-top: 0.4rem;
+  font-weight: 400;
+  font-size: 2.8rem;
+  line-height: 3.6rem;
+  color: #111;
+}
+
+.work__wide {
+  width: 100%;
+  height: 78rem;
+  margin-top: 6rem;
+  object-fit: cover;
+  border-radius: 1.4rem;
+}
+
+@media (max-width: 1023px) {
+  .work {
+    padding: 4rem 3rem 10rem;
+  }
+
+  .work__tabs {
+    gap: 4rem;
+    margin: 2rem -3rem 0;
+    padding: 0 3rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .work__tab {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .work__tab {
+    font-size: 3.2rem;
+  }
+
+  .work__tab.is-active {
+    font-size: 5.2rem;
+  }
+
+  .work__caption {
+    font-size: 3rem;
+    line-height: 4.2rem;
+  }
+
+  .work__grid {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
+
+  .work-card__title {
+    font-size: 3.2rem;
+    line-height: 4.2rem;
+  }
+
+  .work__wide {
+    height: 40rem;
+  }
+
+  .folder__caption {
+    right: 10rem;
+  }
+
+  .folder__link svg {
+    right: 2.4rem;
+    bottom: 3.4rem;
   }
 }

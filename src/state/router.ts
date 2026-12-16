@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import pages from './pages.json';
 
-export type Route = 'home' | 'blog' | 'about' | 'post';
+export type Route = 'home' | 'projects' | 'blog' | 'about' | 'post';
 
 /** Real page addresses (not '#/about' hashes), so Google can list each page on its own (src/state/pages.json). */
 export const PATHS: Record<Route, string> = {
   home: pages.home.path,
+  projects: pages.projects.path,
   blog: pages.blog.path,
   about: pages.about.path,
   post: pages.post.path,
@@ -26,7 +27,7 @@ if (typeof window !== 'undefined' && window.location.hash.startsWith('#/')) {
 
 const readRoute = (): Route => BY_PATH[currentPath()] ?? 'home';
 
-/** Path router: '/blog', '/about' and the blog post are separate pages, everything else is home. */
+/** Path router: '/projects', '/blog', '/about' and the blog post are separate pages, everything else is home. */
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(readRoute);
 
@@ -44,19 +45,20 @@ export function useRoute(): Route {
 }
 
 /** Move to a page's address (a new history entry, so Back works) and tell the app. */
-export function goToPath(route: Route) {
-  window.history.pushState(null, '', PATHS[route]);
+export function goToPath(route: Route, hash = '') {
+  window.history.pushState(null, '', PATHS[route] + hash);
   window.dispatchEvent(new Event('nst:route'));
 }
 
 /**
- * Navigate to a page or a home-page section. The page-transition curtain listens for
+ * Navigate to a page or a home-page section (on the projects page, sectionId is the
+ * category to open: '/projects#packaging'). The page-transition curtain listens for
  * this event, covers the screen, then changes the address underneath it.
  */
 export function navigate(route: Route, sectionId?: string) {
   window.dispatchEvent(new CustomEvent('nst:navigate', { detail: { route, sectionId } }));
 }
 
-export function scrollToSection(sectionId: string) {
-  document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+export function scrollToSection(sectionId: string, behavior: ScrollBehavior = 'smooth') {
+  document.getElementById(sectionId)?.scrollIntoView({ behavior, block: 'start' });
 }
